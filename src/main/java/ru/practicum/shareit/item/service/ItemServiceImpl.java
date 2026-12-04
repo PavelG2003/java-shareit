@@ -30,7 +30,7 @@ public class ItemServiceImpl implements ItemService {
                             "Запрос с id: " + requestItem.getRequestId() + " не найден"
                     )));
         }
-        Item created = itemRepository.create(item);
+        Item created = itemRepository.save(item);
         return ItemMapper.toItemDto(created);
     }
 
@@ -42,7 +42,7 @@ public class ItemServiceImpl implements ItemService {
             throw new ForbiddenException("Доступ на редактирование вещи запрещён");
         }
         Item updated = ItemMapper.updateItem(item, requestItem);
-        itemRepository.update(updated);
+        itemRepository.save(updated);
         return ItemMapper.toItemDto(updated);
     }
 
@@ -54,7 +54,7 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     public List<ItemShortDto> getAllUserItems(Long userId) {
-        List<Item> userItems = itemRepository.findAllByUserId(userId);
+        List<Item> userItems = itemRepository.findAllByOwner_Id(userId);
         return userItems.stream()
                 .map(ItemMapper::toItemShortDto)
                 .toList();

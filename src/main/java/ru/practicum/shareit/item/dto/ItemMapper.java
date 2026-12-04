@@ -10,7 +10,7 @@ public class ItemMapper {
                 item.getOwner().getId(),
                 item.getName(),
                 item.getDescription(),
-                item.getAvailable(),
+                item.getIsAvailable(),
                 item.getRequest() != null ? item.getRequest().getId() : null
         );
     }
@@ -29,8 +29,8 @@ public class ItemMapper {
         if (updateItem.getName() != null) {
             item.setName(updateItem.getName());
         }
-        if (updateItem.getAvailable() != item.getAvailable()) {
-            item.setAvailable(updateItem.getAvailable());
+        if (updateItem.getAvailable() != item.getIsAvailable()) {
+            item.setIsAvailable(updateItem.getAvailable());
         }
         return item;
     }
@@ -40,7 +40,7 @@ public class ItemMapper {
         item.setOwner(user);
         item.setName(requestItem.getName());
         item.setDescription(requestItem.getDescription());
-        item.setAvailable(requestItem.getAvailable());
+        item.setIsAvailable(requestItem.getAvailable());
         return  item;
     }
 }

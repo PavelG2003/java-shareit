@@ -1,21 +1,9 @@
 package ru.practicum.shareit.user.dao;
 
+import org.springframework.data.jpa.repository.JpaRepository;
 import ru.practicum.shareit.user.model.User;
 
-import java.util.Collection;
-import java.util.Optional;
+public interface UserRepository extends JpaRepository<User, Long> {
 
-public interface UserRepository {
-
-    Collection<User> findAll();
-
-    Optional<User> findById(Long userId);
-
-    User create(User user);
-
-    void delete(Long userId);
-
-    void update(User user);
-
-    boolean findByEmail(String email);
+    boolean existsByEmail(String email);
 }
