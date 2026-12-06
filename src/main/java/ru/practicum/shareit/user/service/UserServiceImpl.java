@@ -21,10 +21,9 @@ public class UserServiceImpl implements UserService {
     @Override
     public List<UserDto> getAllUsers() {
         Collection<User> users = userRepositoryImpl.findAll();
-        List<UserDto> usersDto = users.stream()
+        return users.stream()
                 .map(UserMapper::toUserDto)
                 .toList();
-        return usersDto;
     }
 
     @Override
@@ -39,28 +38,29 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDto createUser(User user) {
-        if (userRepositoryImpl.findByEmail(user.getEmail())) {
+        if (userRepositoryImpl.existsByEmail(user.getEmail())) {
             throw new DuplicatedEmailException("Пользователь с таким email уже существует");
         }
-        User createdUser = userRepositoryImpl.create(user);
+        User createdUser = userRepositoryImpl.save(user);
         return UserMapper.toUserDto(createdUser);
     }
 
     @Override
     public void deleteUser(Long userId) {
         if (userId != null) {
-            userRepositoryImpl.delete(userId);
+            User user = findUserById(userId);
+            userRepositoryImpl.delete(user);
         }
     }
 
     @Override
     public UserDto updateUser(Long userId, UpdateUserDto requestUser) {
         User user = findUserById(userId);
-        if (userRepositoryImpl.findByEmail(requestUser.getEmail())) {
+        if (userRepositoryImpl.existsByEmail(requestUser.getEmail())) {
             throw new DuplicatedEmailException("Пользователь с таким email уже существует");
         }
         User updated = UserMapper.updateUser(user, requestUser);
-        userRepositoryImpl.update(user);
+        userRepositoryImpl.save(user);
         return UserMapper.toUserDto(updated);
     }
 
