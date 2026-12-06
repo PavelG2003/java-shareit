@@ -3,6 +3,9 @@ package ru.practicum.shareit.item.dto;
 import ru.practicum.shareit.item.model.Item;
 import ru.practicum.shareit.user.model.User;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 public class ItemMapper {
     public static ItemDto toItemDto(Item item) {
         return new ItemDto(
@@ -17,8 +20,26 @@ public class ItemMapper {
 
     public static ItemShortDto toItemShortDto(Item item) {
         return new ItemShortDto(
+                item.getId(),
                 item.getName(),
                 item.getDescription()
+        );
+    }
+
+    public static ItemResponseDto toItemResponseDto(
+            Item item,
+            List<ResponseCommentDto> commentsList,
+            LocalDateTime lastBookingDate,
+            LocalDateTime nextBookingDate
+    ) {
+        return new ItemResponseDto(
+                item.getId(),
+                item.getName(),
+                item.getDescription(),
+                lastBookingDate,
+                nextBookingDate,
+                item.getIsAvailable(),
+                commentsList
         );
     }
 
@@ -29,7 +50,7 @@ public class ItemMapper {
         if (updateItem.getName() != null) {
             item.setName(updateItem.getName());
         }
-        if (updateItem.getAvailable() != item.getIsAvailable()) {
+        if (updateItem.getAvailable() != null) {
             item.setIsAvailable(updateItem.getAvailable());
         }
         return item;

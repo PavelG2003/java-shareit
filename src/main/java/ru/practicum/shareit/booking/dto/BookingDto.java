@@ -1,13 +1,10 @@
 package ru.practicum.shareit.booking.dto;
 
 import lombok.Data;
-import org.springframework.cglib.core.Local;
 import ru.practicum.shareit.booking.enums.BookingStatus;
 import ru.practicum.shareit.item.dto.ItemShortDto;
-import ru.practicum.shareit.item.model.Item;
-import ru.practicum.shareit.user.model.User;
+import ru.practicum.shareit.user.dto.UserDto;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 
 /**
@@ -19,6 +16,6 @@ public class BookingDto {
     LocalDateTime start;
     LocalDateTime end;
     ItemShortDto item;
-    Long userId;
+    UserDto booker;
     BookingStatus status;
 }

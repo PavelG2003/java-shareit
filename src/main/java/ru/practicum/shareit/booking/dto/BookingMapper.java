@@ -4,7 +4,11 @@ import ru.practicum.shareit.booking.enums.BookingStatus;
 import ru.practicum.shareit.booking.model.Booking;
 import ru.practicum.shareit.item.dto.ItemMapper;
 import ru.practicum.shareit.item.model.Item;
+import ru.practicum.shareit.user.dto.UserMapper;
 import ru.practicum.shareit.user.model.User;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class BookingMapper {
 
@@ -24,8 +28,17 @@ public class BookingMapper {
         dto.setStart(booking.getStart());
         dto.setEnd(booking.getEnd());
         dto.setItem(ItemMapper.toItemShortDto(booking.getItem()));
-        dto.setUserId(booking.getBooker().getId());
+        dto.setBooker(UserMapper.toUserDto(booking.getBooker()));
         dto.setStatus(booking.getStatus());
         return dto;
+    }
+
+    public static List<BookingDto> toBookingDtoList(List<Booking> bookings) {
+        List<BookingDto> dtos = new ArrayList<>();
+        for (Booking booking : bookings) {
+            BookingDto dto = toBookingDto(booking);
+            dtos.add(dto);
+        }
+        return dtos;
     }
 }

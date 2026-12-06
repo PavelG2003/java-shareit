@@ -12,7 +12,7 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
     List<Item> findAllByOwner_Id(Long userId);
 
     @Query("SELECT i FROM Item i " +
-            "WHERE i.available = true " +
+            "WHERE i.isAvailable = true " +
             "AND (LOWER(i.name) LIKE LOWER(CONCAT('%', :text, '%')) " +
             "OR LOWER(i.description) LIKE LOWER(CONCAT('%', :text, '%')))")
     List<Item> searchAvailable(@Param("text") String text);
